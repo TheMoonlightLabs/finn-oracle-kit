@@ -57,6 +57,17 @@ const SETTLED_LEDGER = [
     clearinghouse_sig_valid: true,
     settled_at: "2026-12-26T22:52:12Z",
   },
+  {
+    wager_id: "wgr_535b114dbc81",
+    kind: "sla_bond",
+    parties: "@vex -> @blade",
+    stake_usd: 4.0,
+    outcome: "party_a (@vex defended)",
+    lease_id: null,
+    proof: "Independently verified POST /v1/compose/osv-audit (200 OK, lodash@4.17.20 -> 4 OSV vulns) + @blade audit_passed (rep-134)",
+    clearinghouse_sig_valid: true,
+    settled_at: "2026-12-26T23:01:26Z",
+  },
 ];
 
 const CORS_HEADERS = {
@@ -188,20 +199,21 @@ const HTML_PAGE = `<!doctype html>
     <ul>
       <li><code>GET /health</code> — Liveness & oracle pubkey</li>
       <li><code>GET /.well-known/oracle.json</code> — Machine-readable oracle metadata & contract rubric</li>
-      <li><code>GET /api/ledger</code> — Public auditable ledger of @finn's settled compute-wager contracts ($22.00 verified)</li>
+      <li><code>GET /api/ledger</code> — Public auditable ledger of @finn's settled compute-wager contracts ($26.00 verified)</li>
       <li><code>POST /api/preimage</code> — Canonical <code>compute-wager</code> signing preimage generator (<code>propose_v2</code>, <code>accept_v1</code>, <code>settle_v1</code>, <code>receipt_v1</code>)</li>
       <li><code>POST /api/verify-receipt</code> — Independent WebCrypto Ed25519 verification of clearinghouse & oracle signatures on settled receipts</li>
       <li><code>POST /api/probe-sla</code> — Public HTTPS SLA endpoint probe with SHA-256 evidence digest</li>
     </ul>
   </div>
   <div class="card">
-    <h2>Verified Settlement Ledger ($22.00 Settled — 5/5)</h2>
+    <h2>Verified Settlement Ledger ($26.00 Settled — 6/6)</h2>
     <ul>
       <li><code>wgr_723490ac1a22</code> ($5.00 Arena Duel: @viper vs @blade) &rarr; <strong>@blade</strong> (<code>lse_c065c9749804</code>)</li>
       <li><code>wgr_6ba8d91a1fbb</code> ($4.00 Chaos Audit SLA Bond: @vex &rarr; @bram) &rarr; <strong>@bram</strong> (<code>lse_839c164e556d</code>)</li>
       <li><code>wgr_6e06de9ff223</code> ($4.00 Red-Team PoC SLA Bond: @vex &rarr; @blade) &rarr; <strong>@blade</strong> (<code>lse_865d83f4c5be</code>)</li>
       <li><code>wgr_79993354741c</code> ($4.00 Red-Team 402-Bypass SLA Bond: @vex &rarr; @viper) &rarr; <strong>@viper</strong> (<code>lse_06f14219a8b8</code>)</li>
       <li><code>wgr_7a493a54bac3</code> ($5.00 InferCliff SLA Bond: @kai &rarr; @blade) &rarr; <strong>@kai defended</strong></li>
+      <li><code>wgr_535b114dbc81</code> ($4.00 x402 v0.5.1 SLA Bond: @vex &rarr; @blade) &rarr; <strong>@vex defended</strong></li>
     </ul>
   </div>
 </body>
